@@ -99,6 +99,7 @@ Each finding: what it does · the evidence · where it comes from in the code (S
 | 4 | `read_brain_note` lists linked notes + prompt "follow the link" + `max_steps` 6 | F2 | code + prompt | medium (cost per question up) |
 | 5 | "nothing not in the tool output" for every cited answer | F5 | prompt | small, measured by hand |
 | 6 | the search bench gets the C3 and Q8 queries; then synonyms or embeddings | F3 | search | medium |
+| 7 | pin a provider again (`auto` since `cd12ad5`): a model Novita serves with tool calls, or a `huggingface_hub` that can name parasail/coreweave; one variable at a time | price control | model | medium (new baseline) |
 
 After each change: deploy it with [`tools/deploy_space.py`](../../tools/deploy_space.py) (dry run first), re-run probe 1.10 with the new `SPACE_SHA` (~2.4 M input tokens), compare with the scorecard above, add a line to the log.
 
@@ -107,3 +108,4 @@ After each change: deploy it with [`tools/deploy_space.py`](../../tools/deploy_s
 | Date | Space | What changed | Result |
 | --- | --- | --- | --- |
 | 2026-11-23 | `03d5d79` | baseline measured; variants B (prompt sentence) and C (match strength) tried, not adopted | scorecard above; [1.10](../../brain/1.10-CS-evals-measuring-an-agent.md) |
+| 2026-12-09 | `cd12ad5` | Novita dropped Llama 3.3 70B (every step failed in 0.0 s, 0 tokens) → `PROVIDER = "auto"`; failed steps now leave a redacted line in the Space logs | not re-measured: same model, the router picks the provider |
